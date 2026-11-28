@@ -7,13 +7,10 @@
     <title>Maafin Aku Naar Verdlin 🌸</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.gstatic.com" crossorigin rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: 'Quicksand', sans-serif;
@@ -23,17 +20,17 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            overflow: hidden;
+            overflow-x: hidden;
             color: #4a2530;
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(12px);
-            padding: 40px 30px;
+            padding: 30px;
             border-radius: 24px;
             box-shadow: 0 15px 35px rgba(217, 78, 107, 0.22);
-            max-width: 450px;
+            max-width: 470px;
             width: 100%;
             text-align: center;
             position: relative;
@@ -42,66 +39,90 @@
         }
 
         .emoji {
-            font-size: 4rem;
-            margin-bottom: 15px;
+            font-size: 3.5rem;
+            margin-bottom: 5px;
             display: inline-block;
             animation: float 2.5s ease-in-out infinite;
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-8px); }
         }
 
-        h1 {
-            font-size: 1.8rem;
-            color: #d94e6b;
-            margin-bottom: 15px;
+        h1 { font-size: 1.8rem; color: #d94e6b; margin-bottom: 12px; }
+        p { font-size: 1.02rem; line-height: 1.6; margin-bottom: 18px; color: #59333e; }
+
+        .bouquet {
+            width: min(230px, 70%);
+            height: auto;
+            margin: 0 auto 8px;
+            display: block;
+            overflow: visible;
+            animation: bouquet-sway 3s ease-in-out infinite;
+            transform-origin: 50% 90%;
         }
 
-        p {
-            font-size: 1.05rem;
-            line-height: 1.6;
-            margin-bottom: 25px;
-            color: #59333e;
+        .flower { transform-box: fill-box; transform-origin: center bottom; animation: bloom 1.4s ease-out both; }
+        .flower:nth-child(2) { animation-delay: .15s; }
+        .flower:nth-child(3) { animation-delay: .3s; }
+        .flower:nth-child(4) { animation-delay: .45s; }
+
+        @keyframes bouquet-sway {
+            0%, 100% { transform: rotate(-2deg) translateY(0); }
+            50% { transform: rotate(2deg) translateY(-4px); }
+        }
+        @keyframes bloom {
+            from { opacity: 0; transform: scale(.2); }
+            to { opacity: 1; transform: scale(1); }
         }
 
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
+        .music {
+            margin: 0 auto 18px;
+            max-width: 350px;
+            text-align: left;
+        }
+        .music summary {
+            background: #fff0f3;
+            border: 1px solid #ffd1da;
+            color: #a63d57;
+            border-radius: 14px;
+            padding: 11px 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            list-style: none;
+        }
+        .music summary::-webkit-details-marker { display: none; }
+        .music summary:hover { background: #ffe4e9; }
+        .music-note { display: block; margin-top: 5px; font-size: .78rem; font-weight: 500; color: #77515c; }
+        .music iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 0;
+            border-radius: 12px;
+            margin-top: 10px;
         }
 
+        .btn-group { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
         button {
             font-family: 'Quicksand', sans-serif;
             font-weight: 700;
-            font-size: 1rem;
-            padding: 12px 24px;
+            font-size: .98rem;
+            padding: 12px 20px;
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform .2s, box-shadow .2s;
         }
-
         #btn-yes {
             background: linear-gradient(45deg, #e05672, #ff758f);
             color: white;
-            box-shadow: 0 5px 15px rgba(224, 86, 114, 0.4);
+            box-shadow: 0 5px 15px rgba(224, 86, 114, .4);
         }
-
-        #btn-yes:hover {
-            transform: scale(1.05);
-        }
-
-        #btn-no {
-            background-color: #f3eff0;
-            color: #6e5a60;
-        }
-
-        .hidden {
-            display: none;
-        }
+        #btn-yes:hover { transform: scale(1.05); }
+        #btn-no { background-color: #f3eff0; color: #6e5a60; }
+        .hidden { display: none; }
 
         .peony-item {
             position: fixed;
@@ -110,30 +131,20 @@
             z-index: 2;
             animation: fallAndSway linear forwards;
         }
-
         @keyframes fallAndSway {
-            0% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-                opacity: 0.95;
-            }
-            50% {
-                transform: translateY(52vh) translateX(25px) rotate(180deg);
-            }
-            100% {
-                transform: translateY(110vh) translateX(-20px) rotate(360deg);
-                opacity: 0.75;
-            }
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: .95; }
+            50% { transform: translateY(52vh) translateX(25px) rotate(180deg); }
+            100% { transform: translateY(110vh) translateX(-20px) rotate(360deg); opacity: .75; }
         }
 
         @media (max-width: 480px) {
-            .card { padding: 32px 22px; }
+            .card { padding: 26px 20px; }
             h1 { font-size: 1.55rem; }
-            p { font-size: 1rem; }
+            p { font-size: .98rem; }
         }
-
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
-                animation-duration: 0.01ms !important;
+                animation-duration: .01ms !important;
                 animation-iteration-count: 1 !important;
                 scroll-behavior: auto !important;
             }
@@ -144,13 +155,62 @@
     <main class="card" id="main-card">
         <div class="emoji" id="mood-emoji" aria-hidden="true">🥺</div>
         <h1 id="title">Aku Minta Maaf Ya, Sayang...</h1>
+
+        <svg class="bouquet" viewBox="0 0 240 210" role="img" aria-label="Animasi bucket berisi bunga peony pink">
+            <!-- Daun dan batang -->
+            <path d="M117 126 Q100 88 78 69 M120 128 Q120 78 125 55 M124 128 Q148 87 169 73 M116 129 Q91 104 61 100 M126 129 Q157 108 184 103" fill="none" stroke="#668f65" stroke-width="5" stroke-linecap="round"/>
+            <path d="M98 103 Q75 82 66 94 Q77 112 102 111 M145 105 Q164 83 178 91 Q173 110 142 114 M112 86 Q93 63 101 54 Q120 66 119 92 M139 91 Q155 66 167 72 Q162 93 141 101" fill="#8eb783"/>
+            <!-- Bunga peony ilustrasi -->
+            <g class="flower" transform="translate(77 66)">
+                <circle r="15" fill="#ff91a8"/><circle r="10" fill="#ffb5c3"/><circle r="5" fill="#ffd166"/>
+                <path d="M0-15 C-14-26-22-12-12-4 C-27 4-14 17-3 10 C-1 27 15 21 11 8 C28 5 21-12 9-10 C14-26 1-28 0-15Z" fill="#ff91a8" opacity=".8"/>
+                <circle r="5" fill="#ffd166"/>
+            </g>
+            <g class="flower" transform="translate(125 51)">
+                <path d="M0-20 C-18-32-27-13-14-5 C-32 5-17 23-4 13 C-2 34 19 25 14 10 C34 6 25-15 11-13 C17-33 1-36 0-20Z" fill="#ff758f"/>
+                <path d="M0-12 C-11-20-17-8-8-3 C-20 4-10 15-2 9 C0 22 12 16 9 6 C21 3 16-9 7-8 C11-21 1-23 0-12Z" fill="#ffc0cb"/>
+                <circle r="5" fill="#ffd166"/>
+            </g>
+            <g class="flower" transform="translate(169 70)">
+                <circle r="14" fill="#ff9caf"/><circle r="9" fill="#ffc0cb"/><circle r="4" fill="#ffd166"/>
+                <path d="M0-14 C-13-24-20-10-10-4 C-24 4-13 15-3 9 C-1 24 14 19 10 7 C25 4 19-11 8-9 C12-24 1-25 0-14Z" fill="#ff9caf" opacity=".82"/>
+                <circle r="4" fill="#ffd166"/>
+            </g>
+            <g class="flower" transform="translate(62 99) scale(.75)">
+                <path d="M0-18 C-15-28-23-11-12-4 C-28 4-15 20-3 11 C-1 29 16 22 12 9 C29 5 22-13 10-11 C14-29 1-31 0-18Z" fill="#ffb3c1"/>
+                <circle r="5" fill="#ffd166"/>
+            </g>
+            <g class="flower" transform="translate(184 101) scale(.75)">
+                <path d="M0-18 C-15-28-23-11-12-4 C-28 4-15 20-3 11 C-1 29 16 22 12 9 C29 5 22-13 10-11 C14-29 1-31 0-18Z" fill="#ff8fa3"/>
+                <circle r="5" fill="#ffd166"/>
+            </g>
+            <!-- Bungkus bucket -->
+            <path d="M55 117 Q120 137 185 117 L168 184 Q120 204 72 184Z" fill="#f6dce1" stroke="#d58b9b" stroke-width="3"/>
+            <path d="M55 117 Q120 139 185 117 L181 133 Q120 153 59 133Z" fill="#e9b9c4" stroke="#d58b9b" stroke-width="2"/>
+            <path d="M70 184 Q120 198 170 184" fill="none" stroke="#d58b9b" stroke-width="3"/>
+            <path d="M86 147 Q120 157 154 147" fill="none" stroke="#fff8f8" stroke-width="3" opacity=".8"/>
+            <path d="M120 144 L120 177 M104 151 L96 174 M136 151 L144 174" stroke="#d58b9b" stroke-width="2" opacity=".55"/>
+            <path d="M106 127 Q120 139 134 127 Q132 146 120 150 Q108 146 106 127Z" fill="#e05672"/>
+        </svg>
+
         <p id="message">
-            Aku salah dan bikin kamu kecewa lagi.
-            Aku ga ada niat sama sekali buat nyakitin kamu lagi na. Aku gaada nyepelein dan bikin kamu sedih lagi.
-            Aku sedang dalam tahap belajar dan berubah Na untuk jadi lebih baik lagi.
-            <br><br>
-            Maafin aku Naar 🌸
+            Aku salah dan bikin kamu kecewa lagi. Aku ga ada niat sama sekali buat nyakitin kamu, Na.
+            Aku sedang belajar dan berusaha berubah jadi lebih baik lagi.<br><br>
+            Maafin aku, Naar 🌸<br><br>
+            Maaf ya aku belum bisa beliin kamu bunga peony secara langsung. Untuk sekarang, aku kirim bucket bunga kecil ini dulu—semoga bisa bikin kamu senyum. Nanti kalau ada kesempatan, aku pengin kasih bunga peony beneran. 🌷
         </p>
+
+        <details class="music">
+            <summary>🎵 Putar “Aku Cinta Dia”<span class="music-note">Lagu yang hati berbunga pada pandangan pertama 🌸</span></summary>
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/xeBfrACx6Nw?rel=0"
+                title="Chrisye - Aku Cinta Dia (Official Music Video)"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+        </details>
+
         <div class="btn-group">
             <button id="btn-yes" type="button" onclick="forgiveMe()">Iya, Aku Kasih Kesempatan 🌸</button>
             <button id="btn-no" type="button" onmouseover="moveButton()" onclick="moveButton()">Masih Marah 😤</button>
@@ -162,67 +222,44 @@
         const emoji = document.getElementById('mood-emoji');
         const title = document.getElementById('title');
         const message = document.getElementById('message');
+        let flowerRainStarted = false;
 
-        // Ilustrasi SVG bunga peony mekar dan kelopak peony.
         const peonySVGs = [
-            `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
-                <g transform="translate(50,50)">
-                    <path d="M0,-42 C18,-42 28,-22 15,-8 C28,-22 42,-12 38,6 C34,24 14,24 6,12 C18,24 14,42 -4,38 C-22,34 -22,14 -10,6 C-22,18 -42,14 -38,-4 C-34,-22 -14,-22 -6,-10 C-18,-22 -18,-42 0,-42 Z" fill="#ff8fa3"/>
-                    <path d="M0,-30 C14,-30 22,-15 10,-4 C22,-15 32,-6 28,8 C24,20 10,20 4,10 C14,20 10,32 -4,28 C-18,24 -18,10 -8,4 C-18,14 -32,10 -28,-4 C-24,-18 -10,-18 -4,-8 C-14,-18 -14,-30 0,-30 Z" fill="#ffb3c1"/>
-                    <path d="M0,-18 C10,-18 14,-8 6,-2 C14,-8 20,-2 16,6 C12,14 4,12 0,6 C-4,12 -12,14 -16,6 C-20,-2 -14,-8 -6,-2 C-14,-8 -10,-18 0,-18 Z" fill="#ffccd5"/>
-                    <circle cx="0" cy="0" r="6" fill="#ffd166"/>
-                    <circle cx="-3" cy="-2" r="2" fill="#f4a261"/>
-                    <circle cx="3" cy="2" r="2" fill="#f4a261"/>
-                </g>
-            </svg>`,
-            `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
-                <g transform="translate(50,50) rotate(25)">
-                    <path d="M0,-40 C20,-40 30,-20 15,-5 C30,-20 40,-10 35,10 C30,25 10,25 5,10 C20,25 10,40 -10,35 C-25,30 -25,10 -10,5 C-25,20 -40,10 -35,-10 C-30,-25 -10,-25 -5,-10 C-20,-20 -20,-40 0,-40 Z" fill="#ff758f"/>
-                    <path d="M0,-25 C12,-25 18,-12 8,-3 C18,-12 25,-5 22,8 C18,16 6,16 3,8 C12,16 6,25 -6,22 C-16,18 -16,6 -6,3 C-16,12 -25,6 -22,-6 C-18,-16 -6,-16 -3,-6 C-12,-14 -12,-25 0,-25 Z" fill="#ff9ebb"/>
-                    <circle cx="0" cy="0" r="5" fill="#ffe66d"/>
-                </g>
-            </svg>`,
-            `<svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true">
-                <path d="M30,5 C48,15 52,40 30,55 C8,40 12,15 30,5 Z" fill="#ffb3c1" opacity="0.9"/>
-                <path d="M30,12 C40,20 42,38 30,48 C22,38 22,20 30,12 Z" fill="#ffccd5" opacity="0.8"/>
-            </svg>`
+            `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><g transform="translate(50,50)"><path d="M0,-42 C18,-42 28,-22 15,-8 C28,-22 42,-12 38,6 C34,24 14,24 6,12 C18,24 14,42 -4,38 C-22,34 -22,14 -10,6 C-22,18 -42,14 -38,-4 C-34,-22 -14,-22 -6,-10 C-18,-22 -18,-42 0,-42 Z" fill="#ff8fa3"/><path d="M0,-30 C14,-30 22,-15 10,-4 C22,-15 32,-6 28,8 C24,20 10,20 4,10 C14,20 10,32 -4,28 C-18,24 -18,10 -8,4 C-18,14 -32,10 -28,-4 C-24,-18 -10,-18 -4,-8 C-14,-18 -14,-30 0,-30 Z" fill="#ffb3c1"/><circle r="6" fill="#ffd166"/></g></svg>`,
+            `<svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true"><path d="M30,5 C48,15 52,40 30,55 C8,40 12,15 30,5 Z" fill="#ffb3c1" opacity=".9"/><path d="M30,12 C40,20 42,38 30,48 C22,38 22,20 30,12 Z" fill="#ffccd5" opacity=".8"/></svg>`
         ];
 
-        // Fungsi agar tombol "Masih Marah" kabur.
         function moveButton() {
             const maxX = Math.max(20, window.innerWidth - btnNo.offsetWidth - 20);
             const maxY = Math.max(20, window.innerHeight - btnNo.offsetHeight - 20);
-            const x = 20 + Math.random() * Math.max(0, maxX - 20);
-            const y = 20 + Math.random() * Math.max(0, maxY - 20);
-
             btnNo.style.position = 'fixed';
-            btnNo.style.left = `${x}px`;
-            btnNo.style.top = `${y}px`;
+            btnNo.style.left = `${20 + Math.random() * Math.max(0, maxX - 20)}px`;
+            btnNo.style.top = `${20 + Math.random() * Math.max(0, maxY - 20)}px`;
         }
 
-        // Fungsi saat tombol kesempatan diklik.
         function forgiveMe() {
             emoji.innerText = '🥰';
             title.innerText = 'Yeay! Makasih Sayang! 🌸';
-            message.innerHTML = 'Makasih udah mau kasih aku kesempatan. Aku bisa bantu kamu apapun na, aku bantu cariin makanan gimana na? Biar asam lambungnya kamu membaik ya! Love you so much! ✨';
+            message.innerHTML = 'Makasih udah mau kasih aku kesempatan. Aku bisa bantu kamu apapun, Na. Aku bantu cariin makanan gimana? Semoga asam lambungnya cepat membaik ya. Love you so much! ✨';
             document.querySelector('.btn-group').classList.add('hidden');
 
-            // Hujan bunga peony.
-            setInterval(createPeony, 250);
+            if (!flowerRainStarted) {
+                flowerRainStarted = true;
+                createPeony();
+                setInterval(createPeony, 350);
+            }
         }
 
         function createPeony() {
             const item = document.createElement('div');
             item.classList.add('peony-item');
             item.innerHTML = peonySVGs[Math.floor(Math.random() * peonySVGs.length)];
-
             const size = Math.random() * 24 + 24;
             item.style.width = `${size}px`;
             item.style.height = `${size}px`;
             item.style.left = `${Math.random() * 100}vw`;
             item.style.animationDuration = `${Math.random() * 3 + 4}s`;
             document.body.appendChild(item);
-
             setTimeout(() => item.remove(), 7000);
         }
     </script>
